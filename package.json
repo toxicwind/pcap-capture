@@ -1,0 +1,23 @@
+{
+  "name": "pcap-capture",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "bun --hot run src/capture.ts",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "biome check src/ bin/",
+    "fmt": "biome format --write src/ bin/",
+    "build": "bun build --target bun --outdir ./dist src/capture.ts src/pcap.ts src/replay.ts src/noise.ts"
+  },
+  "bin": {
+    "capture": "./bin/capture.sh"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "latest",
+    "@biomejs/biome": "latest"
+  },
+  "dependencies": {},
+  "private": true
+}
