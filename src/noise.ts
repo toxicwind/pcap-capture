@@ -149,8 +149,8 @@ export class SymmetricState {
 
 export interface NoiseKeys { private: KeyObject; publicRaw: Buffer; }
 
-// --- NoiseHandshakeState (custom + standard) ---
-export class NoiseHandshakeState {
+// --- NoiseHandshakpens (custom + standard) ---
+export class NoiseHandshakpens {
   isInitiator: boolean;
   mode: "custom" | "standard";
   staticKey: NoiseKeys;

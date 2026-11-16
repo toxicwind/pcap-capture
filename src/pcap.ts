@@ -1,7 +1,7 @@
 // pcap-bridge-extractor (tau impl of kappa's test-first spec, 2026-10-28).
 // pcapng length-driven parser (CRC skipped by design) -> TCP flow reassembly (seq-aware)
 // -> replay into a REAL Noise_XX responder (bridge: capture bytes advance a live handshake).
-import { NoiseHandshakeState } from "./noise";
+import { NoiseHandshakpens } from "./noise";
 
 export type PcapngBlock = { type: number; body: Buffer };
 export function parsePcapng(buf: Buffer): PcapngBlock[] {
@@ -49,7 +49,7 @@ export type NoiseReplay = { ok: boolean; stage?: number; payloadLen?: number; re
 export function replayNoiseMsg1(stream: Buffer): NoiseReplay {
   if (!stream.length) return { ok: false, reason: "no tcp flow" };
   try {
-    const resp = new NoiseHandshakeState({ isInitiator: false, mode: "standard" });
+    const resp = new NoiseHandshakpens({ isInitiator: false, mode: "standard" });
     resp.readMsg1(stream);                      // capture bytes advance a REAL handshake
     const stage = resp.stage;                   // snapshot post-msg1 (1)
     const msg2 = resp.writeMsg2();              // elicit the real reply — proof of bridge

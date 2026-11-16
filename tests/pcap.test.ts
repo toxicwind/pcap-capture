@@ -1,6 +1,6 @@
 import { strictEqual, ok } from "node:assert";
 import { parsePcapng, epbPackets, extractTCPPayloads, reassembleStream, replayNoiseMsg1, pcapExtract } from "../src/pcap.ts";
-import { NoiseHandshakeState } from "../src/noise.ts";
+import { NoiseHandshakpens } from "../src/noise.ts";
 
 function ethFrame(src: Buffer, dst: Buffer, ethertype: number, payload: Buffer): Buffer {
   return Buffer.concat([dst, src, Buffer.from([ethertype >> 8, ethertype & 0xff]), payload]);
@@ -47,7 +47,7 @@ function makePcapng(frames: Buffer[]): Buffer {
 }
 
 test("kite pcap: parsePcapng recovers SHB + IDB + EPB", () => {
-  const alice = new NoiseHandshakeState({ isInitiator: true, mode: "standard" });
+  const alice = new NoiseHandshakpens({ isInitiator: true, mode: "standard" });
   const msg1 = alice.writeMsg1();
   const eth = ethFrame(Buffer.from([1,2,3,4,5,6]), Buffer.from([6,5,4,3,2,1]), 0x0800,
     ipv4Packet(20 + 20 + msg1.length, 6, tcpSegment(40000, 443, 1000, msg1)));
@@ -58,7 +58,7 @@ test("kite pcap: parsePcapng recovers SHB + IDB + EPB", () => {
 });
 
 test("kite pcap: extract→replay round-trip advances a REAL responder handshake", () => {
-  const alice = new NoiseHandshakeState({ isInitiator: true, mode: "standard" });
+  const alice = new NoiseHandshakpens({ isInitiator: true, mode: "standard" });
   const msg1 = alice.writeMsg1();
   const eth = ethFrame(Buffer.from([1,2,3,4,5,6]), Buffer.from([6,5,4,3,2,1]), 0x0800,
     ipv4Packet(20 + 20 + msg1.length, 6, tcpSegment(40000, 443, 1000, msg1)));
@@ -71,7 +71,7 @@ test("kite pcap: extract→replay round-trip advances a REAL responder handshake
 });
 
 test("kite pcap: two split frames reassemble in seq order", () => {
-  const alice = new NoiseHandshakeState({ isInitiator: true, mode: "standard" });
+  const alice = new NoiseHandshakpens({ isInitiator: true, mode: "standard" });
   const msg1 = alice.writeMsg1();
   const half = Math.floor(msg1.length / 2);
   const a = ethFrame(Buffer.from([1,2,3,4,5,6]), Buffer.from([6,5,4,3,2,1]), 0x0800,
