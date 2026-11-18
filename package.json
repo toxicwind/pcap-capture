@@ -1,5 +1,5 @@
 {
-  "name": "pcap-capture",
+  "name": "@geode/pcap-capture",
   "version": "1.0.0",
   "type": "module",
   "scripts": {
